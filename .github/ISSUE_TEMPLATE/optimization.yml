@@ -1,0 +1,30 @@
+name: Optimization proposal
+description: Propose a technique that may reduce tokens or tool use without harming quality
+title: "[Optimization]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: technique
+    attributes:
+      label: Technique
+      description: Describe the proposed instruction, helper, or workflow change.
+    validations:
+      required: true
+  - type: textarea
+    id: mechanism
+    attributes:
+      label: Expected mechanism
+      description: Why should this reduce tokens, context, tool calls, or runtime?
+    validations:
+      required: true
+  - type: textarea
+    id: quality
+    attributes:
+      label: Quality safeguards
+      description: How will correctness and completeness be protected?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or benchmark plan

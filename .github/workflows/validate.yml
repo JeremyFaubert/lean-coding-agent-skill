@@ -1,0 +1,30 @@
+name: Validate skill
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate skill structure
+        run: python scripts/validate_skill.py .
+      - name: Compile Python sources
+        run: python -m compileall -q install.py scripts evals
+      - name: Smoke-test installer
+        run: |
+          target="$(mktemp -d)"
+          python install.py --project "$target" --agent both
+          python scripts/validate_skill.py "$target/.agents/skills/lean-coding-agent"
+          python scripts/validate_skill.py "$target/.claude/skills/lean-coding-agent"
